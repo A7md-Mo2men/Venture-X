@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VENTUREX Simulation</title>
+<style>
+:root{--bg:#0B1020;--card:#1A1F3A;--blue:#3B82F6;--pur:#A855F7;--mut:#8b93b5;--line:#2a3158;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;font-family:Sora,system-ui,-apple-system,Segoe UI,sans-serif}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 0,#1b2a6b,#060a18 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:10px}
+.phone{width:360px;max-width:100%;height:min(740px,calc(100vh - 90px));min-height:560px;background:var(--bg);border-radius:38px;border:3px solid #3b4aa8;box-shadow:0 0 50px #3b82f655,0 0 90px #a855f733;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;overflow-y:auto;padding:18px 16px 8px;animation:f .3s}
+.screen.on{display:flex}
+@keyframes f{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.sb{display:flex;justify-content:space-between;font-size:11px;padding:10px 22px 0;color:#dbe;}
+h1{font-size:22px}h2{font-size:17px}p,.m{color:var(--mut);font-size:12.5px;line-height:1.5}
+.btn{border:0;border-radius:12px;padding:13px;font-weight:600;font-size:14px;color:#fff;background:var(--blue);width:100%;cursor:pointer;margin-top:8px}
+.btn.o{background:transparent;border:1.5px solid var(--blue)}
+.btn:active{transform:scale(.97)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.chip{display:inline-block;padding:6px 14px;border-radius:20px;background:#1b2347;border:1px solid var(--line);font-size:12px;margin:0 0 6px;margin-inline-end:6px;cursor:pointer}
+.chip.on{background:var(--blue);border-color:var(--blue)}
+.tag{background:#1d4ed833;color:#6aa3ff;font-size:11px;padding:3px 8px;border-radius:8px}
+.ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}
+input,select,textarea{width:100%;background:#131a38;border:1px solid var(--line);border-radius:10px;padding:12px;color:#fff;font-size:13px;margin:5px 0 10px}
+.nav{display:flex;justify-content:space-around;padding:8px 0 12px;border-top:1px solid var(--line);background:#0a0f20}
+.nav div{text-align:center;font-size:10px;color:var(--mut);cursor:pointer}.nav b{display:block;font-size:19px;font-weight:400}
+.nav .on{color:var(--blue)}
+.vid{height:300px;border-radius:16px;background:linear-gradient(160deg,#243b8f,#6d28d9 60%,#0B1020);display:grid;place-items:center;font-size:56px;position:relative;margin:8px 0;overflow:hidden}
+.side{position:absolute;right:10px;bottom:14px;display:flex;flex-direction:column;gap:12px;font-size:12px;text-align:center}
+.side span{font-size:22px;display:block;cursor:pointer}
+.bar{height:5px;background:#1b2347;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--blue),var(--pur));transition:width .4s}
+.toast{position:absolute;left:14px;right:14px;top:34px;background:#1d2b66;border:1px solid var(--blue);padding:12px;border-radius:12px;font-size:12.5px;transform:translateY(-90px);transition:.35s;z-index:9}
+.toast.on{transform:none}
+.steps{display:flex;justify-content:space-between;margin:10px 0 16px}.steps i{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px}.steps i.on{background:var(--blue);border-color:var(--blue)}
+.seg{display:flex;background:#131a38;border-radius:10px;padding:3px;margin-bottom:12px}.seg div{flex:1;text-align:center;padding:9px;border-radius:8px;font-size:13px;cursor:pointer}.seg .on{background:var(--blue)}
+.tabs{display:flex;gap:16px;font-size:14px;color:var(--mut);margin-bottom:6px}.tabs .on{color:#fff;font-weight:700;border-bottom:2px solid var(--blue)}
+.jump{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:560px}.jump button{background:#131a38;border:1px solid var(--line);color:#cbd;border-radius:14px;padding:5px 11px;font-size:11px;cursor:pointer}
+a{color:#6aa3ff}
+.logo{font-size:60px;background:linear-gradient(135deg,var(--blue),var(--pur));-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.tg{position:relative;display:inline-block;width:44px;height:24px}.tg input{opacity:0;width:0;height:0;margin:0;position:absolute}.tg s{position:absolute;inset:0;background:#2a3158;border-radius:24px;transition:.2s}.tg s:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.tg input:checked+s{background:var(--blue)}.tg input:checked+s:before{transform:translateX(20px)}
+.ah{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:8px}.ah i{width:24px;height:24px;border-radius:50%;background:#1d4ed855;display:grid;place-items:center;font-style:normal;font-size:12px}
+</style></head><body>
+<div class="phone" id="ph"><div class="toast" id="t"></div><div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div>
+
+<div class="screen on" id="splash" style="justify-content:flex-end;background:linear-gradient(#0B1020,#1d2a6b 60%,#3b2a7a)">
+<div style="flex:1;display:grid;place-items:center;text-align:center"><div><div class="logo">V</div><h1 style="letter-spacing:5px">VENTUREX</h1><p>Big Ideas. Real Investors.</p></div></div>
+<button class="btn" onclick="go('intro')">Get Started</button><button class="btn o" onclick="go('signup')">Log In</button></div>
+
+<div class="screen" id="intro"><p style="text-align:end" onclick="go('signup')">Skip</p><h1 style="margin:30px 0 8px">Invest in<br>Tomorrow</h1><p>Discover, support and invest in innovative ideas.</p>
+<div class="row" style="margin:24px 0;height:200px"><div style="flex:1;height:150px;border-radius:12px;background:linear-gradient(#1e3a8a,#6d28d9)"></div><div style="flex:1.3;height:200px;border-radius:12px;background:linear-gradient(#f0abfc,#7c3aed,#1e3a8a)"></div><div style="flex:1;height:150px;border-radius:12px;background:linear-gradient(#38bdf8,#312e81)"></div></div>
+<button class="btn" style="margin-top:auto" onclick="go('signup')">Next</button></div>
+
+<div class="screen" id="signup"><h2 style="text-align:center;margin:8px 0 18px">Create Account</h2>
+<div class="seg" id="role"><div class="on" onclick="setRole(this)">Founder</div><div onclick="setRole(this)">Investor</div></div>
+<input placeholder="Full Name"><input placeholder="Email Address"><input type="password" placeholder="Password">
+<p>☑ I agree to the <a>Terms &amp; Privacy Policy</a></p>
+<button class="btn" onclick="toast('Welcome to VENTUREX 🚀');go('home')">Sign Up</button>
+<p style="text-align:center;margin:12px">or continue with</p><div class="row" style="justify-content:center;font-size:24px"><span class="ic card">G</span><span class="ic card"></span><span class="ic card">in</span></div></div>
+
+<div class="screen" id="home"><div class="tabs" id="tabs"><span class="on" onclick="feed(0,this)">For You</span><span onclick="feed(1,this)">Trending</span><span onclick="feed(2,this)">New</span></div>
+<div class="vid" id="vid" onclick="nextVid()">▶<div class="side"><div><span id="heart" onclick="event.stopPropagation();like()">🤍</span><b id="lk">2.4K</b></div><div><span>💬</span>342</div><div><span>↗</span>904</div></div></div>
+<h2 id="vt">AI Food Delivery</h2><p class="tag" style="display:inline-block;margin:4px 0" id="vh">@ahmed_ventures</p><p id="vd">Using AI to make food delivery faster, smarter and greener.</p>
+<div class="row sp" style="margin:10px 0 6px"><b style="font-size:20px" id="va">$50K</b><b style="font-size:20px">10%</b><span class="m" id="vs">MVP</span></div><div class="bar"><i id="vb"></i></div>
+<button class="btn" onclick="open_(0)">View Project</button></div>
+
+<div class="screen" id="discover"><h2>Discover</h2><input id="q" placeholder="🔍 Search projects, founders, or tags..." oninput="render()" style="margin-top:10px">
+<div id="chips"></div><div id="list"></div></div>
+
+<div class="screen" id="details"><div class="vid" style="height:150px;font-size:40px;background:linear-gradient(160deg,#92400e,#7c2d12 50%,#0B1020)" id="dv">🍜</div><h2 id="dn"></h2><p class="tag" style="display:inline-block;margin:4px 0">@founder</p><p id="dd"></p>
+<div class="card row sp" style="margin-top:10px"><div><b id="df" style="font-size:20px"></b><p>Funding Goal</p></div><div><b id="de" style="font-size:20px"></b><p>Equity</p></div><div><b id="dm" style="font-size:20px"></b><p>Match</p></div></div>
+<div class="row sp m"><span>Stage</span><b style="color:#fff" id="dg"></b></div><div class="row sp m" style="margin-top:6px"><span>Monthly Revenue</span><b style="color:#fff">$8,900</b></div><div class="row sp m" style="margin-top:6px"><span>Team</span><b style="color:#fff">4</b></div>
+<button class="btn" id="int" onclick="interested()">I’m Interested</button><button class="btn o" onclick="go('chat')">Contact Founder</button></div>
+
+<div class="screen" id="profile"><div class="row"><div class="ic" style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--pur))">👤</div><div><b>Ahmed El-Sayed</b><p>Founder · Cairo, Egypt</p></div></div>
+<p style="margin:12px 0">Building AI solutions for a better and smarter future.</p>
+<div class="card row sp" style="text-align:center"><div><b>12</b><p>Projects</p></div><div><b>3.4K</b><p>Followers</p></div><div><b>92%</b><p>Match</p></div></div>
+<h2 style="margin:6px 0">Interests</h2><div><span class="chip">AI</span><span class="chip">SaaS</span><span class="chip">Technology</span><span class="chip">Startups</span></div>
+<h2 style="margin:6px 0">Saved</h2><div id="saved"><p>Nothing saved yet. Tap “I’m Interested” on a project.</p></div></div>
+
+<div class="screen" id="create"><h2>Project Form</h2><p>The four axes used in evaluation, and the fields of each axis.</p>
+<p style="margin-top:10px">Project Title</p><input id="pt" placeholder="e.g. AI Food Delivery"><button class="btn o" style="margin:0 0 12px" onclick="fillEx()">Fill example</button>
+<div class="card"><b class="ah"><i>1</i>Market &amp; Product</b>
+<p>Sector</p><select id="kc" onchange="subs()"></select><p>Subcategory</p><select id="ks"></select>
+<p>Project stage</p><select id="ps"><option>Idea</option><option>Prototype</option><option>Live product</option><option>Scaling</option></select>
+<p>Target market size ($)</p><input id="pm" type="number" placeholder="0">
+<p>Business model</p><select id="bm"><option>Subscriptions</option><option>Direct sales</option><option>Commissions</option><option>Advertising</option></select>
+<p>What sets you apart from competitors?</p><input id="pk" placeholder="Write the competitive advantage">
+<p>How do you know?</p><textarea id="j1" rows="2" placeholder="Sources and numbers you built this on"></textarea></div>
+<div class="card"><b class="ah"><i>2</i>Financials</b>
+<p>Amount requested ($)</p><input id="pf" type="number" placeholder="0"><p>Equity offered (%)</p><input id="pe" type="number" placeholder="0">
+<p>Current monthly revenue ($)</p><input id="pr" type="number" placeholder="0"><p>Monthly expenses ($)</p><input id="px" type="number" placeholder="0">
+<p>Break-even point (months)</p><input id="pb" type="number" placeholder="months">
+<p>What will the money be spent on?</p><textarea id="j2" rows="2" placeholder="Split of the amount across items"></textarea></div>
+<div class="card"><b class="ah"><i>3</i>Team</b>
+<p>Number of founders</p><input id="tm" type="number" placeholder="0"><p>Years of experience in the field</p><input id="te" type="number" placeholder="years">
+<p>Is the team fully full-time?</p><div class="row"><label class="tg"><input type="checkbox" id="tf" onchange="this.parentNode.nextElementSibling.textContent=this.checked?'Yes':'No'"><s></s></label><span class="m">No</span></div><p style="margin-top:10px">Is there a technical person?</p><div class="row"><label class="tg"><input type="checkbox" id="tt" onchange="this.parentNode.nextElementSibling.textContent=this.checked?'Yes':'No'"><s></s></label><span class="m">No</span></div>
+<p style="margin-top:10px">Team description and experience</p><textarea id="j3" rows="2" placeholder="Founders, experience and role fit"></textarea></div>
+<div class="card"><b class="ah"><i>4</i>Traction &amp; Validation</b>
+<p>Current users or customers</p><input id="pu" type="number" placeholder="0"><p>Monthly growth rate (%)</p><input id="pg" type="number" placeholder="0">
+<p>Letters of intent (count)</p><input id="pl" type="number" placeholder="0">
+<p>Validation type</p><select id="pv"><option>Links</option><option>Numbers</option><option>Letters</option><option>None</option></select>
+<p>Evidence</p><textarea id="j4" rows="2" placeholder="Paste links or letters"></textarea></div>
+<button class="btn" onclick="evaluate()">Evaluate project</button><p style="text-align:center;margin-top:8px">23 fields in 4 axes.</p></div>
+<div class="screen" id="score"><h2 style="text-align:center">AI Evaluation</h2><div style="text-align:center;margin:14px 0"><div id="ring" style="width:130px;height:130px;border-radius:50%;margin:auto;display:grid;place-items:center"><div style="width:100px;height:100px;border-radius:50%;background:#0B1020;display:grid;place-items:center"><b id="sn" style="font-size:30px">0</b></div></div><p id="sv" style="margin-top:8px;color:#fff"></p></div><div class="card" id="conf"></div><div id="axes"></div><div class="card" id="warn" style="display:none"></div><div class="card"><b style="color:#4ade80">Strengths</b><div id="str"></div></div><div class="card"><b style="color:#f87171">Weaknesses</b><div id="wk"></div></div><div class="card"><b>How the AI worked</b><div id="pipe"></div></div><p>Final score = 60% structured model + 40% text analysis (simulated).</p><button class="btn" onclick="publish()">Publish</button><button class="btn o" onclick="go('create')">Edit answers</button></div>
+<div class="screen" id="chat"><h2>Messages</h2><input placeholder="🔍 Search messages..." style="margin-top:10px">
+<div class="card row" onclick="go('meet')"><div class="ic card">🧔</div><div style="flex:1"><b>Omar Hassan</b><p>Meeting on Oct 3, 3:00 PM</p></div><span class="tag">2</span></div>
+<div class="card row"><div class="ic" style="background:#14532d">🌿</div><div><b>GreenLoop Team</b><p>New update on the project</p></div></div>
+<div class="card row"><div class="ic" style="background:#1e3a8a">🏋</div><div><b>FitVerse</b><p>Can we schedule a call?</p></div></div>
+<div class="card row"><div class="ic" style="background:#581c87">🎓</div><div><b>EduNext</b><p>Thanks for your interest!</p></div></div></div>
+
+<div class="screen" id="meet"><h2>Meeting Request</h2><div class="card" style="margin-top:12px"><b>Investor Meeting</b><p>Discuss investment details</p><p style="margin-top:10px">📅 Fri, Oct 3, 2026 &nbsp; 🕒 3:00 PM</p><p>💻 Online - Google Meet</p></div><div class="card">Great! Looking forward to it.</div>
+<button class="btn" onclick="toast('✅ Meeting accepted. Added to your calendar');go('chat')">Accept</button><button class="btn o" onclick="toast('Meeting declined');go('chat')">Decline</button></div>
+
+<div class="nav" id="nav" style="display:none"><div data-g="home" onclick="go('home')"><b>⌂</b>Home</div><div data-g="discover" onclick="go('discover')"><b>⌕</b>Discover</div><div data-g="create" onclick="go('create')"><b>⊕</b>Create</div><div data-g="chat" onclick="go('chat')"><b>✉</b>Messages</div><div data-g="profile" onclick="go('profile')"><b>☺</b>Profile</div></div></div>
+
+<div class="jump" id="jump"></div>
+<script>
+const P=[{n:'AI Food Delivery',e:'🍜',a:'$50K',eq:'10%',s:'MVP',m:92,t:['AI','Food','Tech'],d:'Using AI to make food delivery faster, smarter and greener.',c:'#92400e'},
+{n:'GreenLoop',e:'🌿',a:'$200K',eq:'12%',s:'Growth',m:89,t:['Tech'],d:'Clean energy for a greener future.',c:'#14532d'},
+{n:'FitVerse',e:'🏋',a:'$150K',eq:'8%',s:'Early',m:87,t:['AI','SaaS'],d:'Your AI fitness companion.',c:'#1e3a8a'},
+{n:'EduNext',e:'🎓',a:'$100K',eq:'10%',s:'MVP',m:82,t:['AI','SaaS'],d:'AI-powered personalized learning.',c:'#581c87'}];
+const $=id=>document.getElementById(id);let cur='splash',tag='All',liked=false,fi=0,cp=null,saved=[],stp=1;
+const main=['home','discover','create','chat','profile'];
+function go(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));$(s).classList.add('on');cur=s;
+$('nav').style.display=['home','discover','create','chat','profile','details','meet'].includes(s)?'flex':'none';
+document.querySelectorAll('#nav div').forEach(d=>d.classList.toggle('on',d.dataset.g==s||(s=='details'&&d.dataset.g=='discover')||(s=='meet'&&d.dataset.g=='chat')));
+if(s=='discover')render();if(s=='profile')renderSaved();$(s).scrollTop=0}
+function toast(m){const t=$('t');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2200)}
+function setRole(e){document.querySelectorAll('#role div').forEach(d=>d.classList.remove('on'));e.classList.add('on');toast('Signing up as '+e.textContent)}
+function feed(i,e){document.querySelectorAll('#tabs span').forEach(x=>x.classList.remove('on'));e.classList.add('on');fi=i;showV()}
+function nextVid(){fi=(fi+1)%4;showV()}
+function showV(){const p=P[fi];$('vid').firstChild.nodeValue=p.e;$('vid').style.background='linear-gradient(160deg,'+p.c+',#6d28d9 70%,#0B1020)';$('vt').textContent=p.n;$('vh').textContent='@'+p.n.toLowerCase().replace(/ /g,'_')+'_ventures';$('vd').textContent=p.d;$('va').textContent=p.a;$('vs').textContent=p.s;$('vb').style.width=(p.m-20)+'%';liked=false;$('heart').textContent='🤍';$('lk').textContent='2.4K'}
+function like(){liked=!liked;$('heart').textContent=liked?'❤️':'🤍';$('lk').textContent=liked?'2.5K':'2.4K'}
+function render(){const q=$('q').value.toLowerCase();$('chips').innerHTML=['All','Tech','AI','SaaS','Food'].map(c=>`<span class="chip ${c==tag?'on':''}" onclick="tag='${c}';render()">${c}</span>`).join('');
+$('list').innerHTML=P.map((p,i)=>({p,i})).filter(({p})=>(tag=='All'||p.t.includes(tag))&&(p.n+p.d).toLowerCase().includes(q)).map(({p,i})=>`<div class="card row" onclick="open_(${i})"><div class="ic" style="background:${p.c}">${p.e}</div><div style="flex:1"><b>${p.n}</b><p>${p.d}</p><p style="color:#fff">${p.a} · ${p.eq}</p></div><span class="tag">Match ${p.m}%</span></div>`).join('')||'<p>No projects found.</p>'}
+function open_(i){cp=i;const p=P[i];$('dn').textContent=p.n;$('dd').textContent=p.d;$('df').textContent=p.a.replace('K',',000');$('de').textContent=p.eq;$('dm').textContent=p.m+'%';$('dg').textContent=p.s;$('dv').textContent=p.e;$('dv').style.background='linear-gradient(160deg,'+p.c+',#0B1020)';$('int').textContent=saved.includes(i)?'✓ Saved':'I’m Interested';go('details')}
+function interested(){if(!saved.includes(cp))saved.push(cp);$('int').textContent='✓ Saved';toast('❤ Added to your portfolio. The founder will be notified.')}
+function renderSaved(){$('saved').innerHTML=saved.length?saved.map(i=>`<div class="card row"><div class="ic" style="background:${P[i].c}">${P[i].e}</div><div><b>${P[i].n}</b><p>${P[i].a} · ${P[i].eq} · ${P[i].s}</p></div></div>`).join(''):'<p>Nothing saved yet. Tap “I’m Interested” on a project.</p>'}
+const SUB={'Software':['SaaS','Enterprise Software','Analytics'],'E-Commerce':['Marketplaces','Retail Tech','Delivery'],'Mobile':['Apps','Mobile Commerce','Messaging'],'Health Care':['Telehealth','Medical Devices','Wellness'],'Biotechnology':['Diagnostics','Therapeutics','Genomics'],'Finance':['Payments','Lending','Insurance'],'Education':['EdTech','E-Learning','Tutoring'],'Games':['Mobile Games','Esports','Game Tools'],'Hardware':['IoT','Wearables','Robotics'],'Food & Beverage':['Food Delivery','Restaurant Tech','AgriFood'],'Clean Technology':['Solar','Energy Storage','Recycling']};
+function subs(){$('ks').innerHTML=SUB[$('kc').value].map(x=>`<option>${x}</option>`).join('')}
+$('kc').innerHTML=Object.keys(SUB).map(x=>{const e=x.replace('&','&amp;');return `<option value="${e}">${e}</option>`}).join('');subs();
+function fillEx(){const v={pt:'AI Food Delivery',pm:5e9,pk:'AI routing cuts delivery time 30% vs Talabat',j1:'Market report 2024: 5bn USD food delivery in MENA. https://example.com/report',pf:300000,pe:10,pr:8900,px:12000,pb:14,j2:'60% engineering, 30% marketing, 10% ops',tm:3,te:6,j3:'CTO built logistics at X for 5 years; COO ran ops at Y. https://linkedin.com/in/x',pu:1200,pg:15,pl:2,j4:'Pilot with 3 restaurants, 1200 users. https://example.com/pilot'};for(const k in v)$(k).value=v[k];['tf','tt'].forEach(i=>{$(i).checked=true;$(i).onchange()});$('ps').selectedIndex=2;$('pv').selectedIndex=2}
+function publish(){const n=$('pt').value||'My New Project',sc=$('kc').value,a=+$('pf').value||0;P.unshift({n,e:'🚀',a:'$'+(a>=1000?Math.round(a/1000)+'K':a),eq:($('pe').value||0)+'%',s:['Idea','Prototype','Live product','Scaling'][$('ps').selectedIndex],m:window.sc||90,t:[sc=='Software'?'SaaS':sc=='Food & Beverage'?'Food':'Tech'],d:'Newly published project.',c:'#4c1d95'});$('pt').value='';tag='All';toast('🚀 Published! Investors can see it in Discover');go('discover')}
+function ds(){const R={'Software':62,'Biotechnology':58,'Finance':57,'Health Care':55,'Mobile':52,'Education':50,'E-Commerce':48,'Hardware':47,'Clean Technology':46,'Games':44,'Food & Beverage':42};const MX=[5e5,1.5e6,5e6,3e7],VX=[3e6,8e6,25e6,150e6],si=$('ps').selectedIndex,amt=+$('pf').value||0,eqp=+$('pe').value||0,val=eqp>0?amt/(eqp/100):0,base=R[$('kc').value]||50;const fit=amt<=0?-10:amt<=MX[si]?10:amt<=MX[si]*3?-8:-18,vf=eqp<=0?-10:val>VX[si]?-10:5;return{p:Math.max(5,Math.min(95,base+fit+vf)),base,fit,vf,sec:$('kc').value}}
+function evaluate(){const g=i=>+$(i).value||0,sl=i=>$(i).selectedIndex,cap=v=>Math.max(5,Math.min(98,Math.round(v))),sp=s=>{const l=s.trim().length,d=(s.match(/\d/g)||[]).length,u=/https?:|www\.|\.com/i.test(s);return Math.min(100,Math.round(Math.min(45,l/2)+Math.min(30,d*6)+(u?25:0)))},D=ds();
+const rev=g('pr'),exp=g('px'),be=g('pb'),us=g('pu'),gr=g('pg'),lo=g('pl'),fo=g('tm'),ex=g('te'),eq=g('pe'),mk=g('pm'),st=sl('ps'),ft=$('tf').checked,tc=$('tt').checked,vn=sl('pv')==3;
+const T=[$('j1').value+' '+$('pk').value,$('j2').value,$('j3').value,$('j4').value],J=T.map(sp),CF=T.map((s,i)=>Math.round(20+.5*J[i]+(/https?:|www\.|\.com/i.test(s)?30:0)));
+const A={'Market & Product':cap(30+[0,8,16,22][st]+(mk>=1e9?20:mk>=1e8?14:mk>=1e7?8:mk>0?3:0)+5+Math.min(15,J[0]/7)),'Financials':cap(20+(exp>0?Math.min(25,rev/exp*25):0)+(be>0&&be<=12?15:be>0&&be<=24?8:0)+(eq>0&&eq<=20?10:eq>0&&eq<=35?5:0)+Math.min(15,J[1]/7)+D.fit),'Team':cap(20+Math.min(30,fo*10)+Math.min(20,ex*3)+(ft?15:0)+(tc?15:0)+Math.min(15,J[2]/7)),'Traction & Validation':cap(10+Math.min(25,us/20)+Math.min(20,gr)+Math.min(15,lo*5)+[8,10,15,0][sl('pv')]+Math.min(15,J[3]/7))};
+const W=[['High revenue but stage is Idea',rev>10000&&st==0],['Many users but no validation type',us>1000&&vn],['Letters of intent claimed but no validation type',lo>0&&vn],['Break-even under 6 months with no revenue',be>0&&be<=6&&rev<=0],['Growth claimed with zero users',gr>0&&us<=0],['Implied valuation is too high for this stage',eq>0&&D.vf<0]].filter(w=>w[1]).map(w=>w[0]);
+const K=Object.keys(A),am=K.reduce((s,k)=>s+A[k],0)/4,model=.7*am+.3*Math.min(100,D.p*1.5),conf=Math.max(0,Math.round(CF.reduce((a,b)=>a+b,0)/4)-W.length*10),txt=Math.min(100,Math.round(J.reduce((a,b)=>a+b,0)/4)+30),raw=Math.round(.6*model+.4*txt),f=conf<50?Math.min(raw,70):raw;window.sc=f;
+const S={'Market & Product':['Large market with a clear edge','Market size or differentiation is weak'],'Financials':['Realistic ask with revenue or a clear stage','Low revenue or high equity ask, so investors will hesitate'],'Team':['Balanced, experienced team','Team is small or missing business or tech roles'],'Traction & Validation':['Real users or paying customers prove demand','No validation yet, so run a pilot or survey first']};
+$('ring').style.background=`conic-gradient(var(--blue),var(--pur) ${f}%,#1b2347 0)`;$('sn').textContent=f;$('sv').textContent=f>=75?'Serious idea, ready for investors':f>=55?'Promising, needs strengthening':'Early stage, fix the basics first';
+$('axes').innerHTML=K.map(k=>`<div style="margin-bottom:8px"><div class="row sp m"><span>${k}</span><b style="color:#fff">${A[k]}</b></div><div class="bar"><i style="width:${A[k]}%"></i></div></div>`).join('');
+$('str').innerHTML=K.filter(k=>A[k]>=60).map(k=>`<p>✓ ${S[k][0]}</p>`).join('')||'<p>Nothing stands out yet.</p>';$('wk').innerHTML=K.filter(k=>A[k]<60).map(k=>`<p>✗ ${S[k][1]}</p>`).join('')||'<p>No major weaknesses.</p>';
+const di=[];if(D.base>=55)di.push([1,D.sec+': ~'+D.base+'% of similar startups survived or exited (Crunchbase)']);else if(D.base<45)di.push([0,D.sec+': ~'+D.base+'% of similar startups survived or exited (Crunchbase)']);if(D.fit>=10)di.push([1,'The amount requested fits this stage']);if(D.fit<=-8)di.push([0,'The amount requested is far above what is typical for this stage']);
+di.forEach(x=>{const e=$(x[0]?'str':'wk');if(e.textContent.startsWith('Nothing')||e.textContent.startsWith('No major'))e.innerHTML='';e.insertAdjacentHTML('beforeend','<p>'+(x[0]?'✓ ':'✗ ')+x[1]+'</p>')});
+const cc=conf>=70?'#4ade80':conf>=50?'#facc15':'#f87171';$('conf').innerHTML=`<div class="row sp"><b>Confidence</b><b style="color:${cc}">${conf}%</b></div><div class="bar"><i style="width:${conf}%;background:${cc}"></i></div><p>${conf>=70?'Answers are specific and backed by proof':conf>=50?'Some answers lack proof':'Low confidence, score is capped at 70'}</p>`;
+$('warn').style.display=W.length?'block':'none';$('warn').innerHTML='<b style="color:#facc15">Warnings</b>'+W.map(w=>`<p><span>⚠</span> ${w}</p>`).join('');
+$('pipe').innerHTML=[['1. Structured model (60%)',Math.round(model)],['↳ Crunchbase dataset model',D.p+'% success'],['2. Text analysis (40%)',txt],['3. Contradiction check',W.length+' found'],['4. Confidence',conf+'%'],['5. Final score',f+(conf<50&&raw>70?' (capped from '+raw+')':'')]].map(r=>`<div class="row sp m" style="margin-top:6px"><span>${r[0]}</span><b style="color:#fff">${r[1]}</b></div>`).join('');go('score')}
+const J=[['Splash','splash'],['Onboarding','intro'],['Sign up','signup'],['Home','home'],['Discover','discover'],['Project','details'],['Profile','profile'],['Create','create'],['Messages','chat'],['Meeting','meet']];
+$('jump').innerHTML=J.map(j=>`<button onclick="${j[1]=='details'?'open_(0)':`go('${j[1]}')`}">${j[0]}</button>`).join('');
+
+</script></body></html>
